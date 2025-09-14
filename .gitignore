@@ -1,0 +1,24 @@
+# Virtual Environment
+venv/
+venv/*
+.venv/
+.venv/*
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# PyTorch model files
+*.pth
+
+# IDE specific files
+.vscode/
+.idea/
+*.swp
+.DS_Store
