@@ -81,3 +81,60 @@ Now we need another prompt. This time we want to use pytorch and will be buildin
 # - Include a `if __name__ == "__main__":` block that trains and then plays one episode with the learned policy (rendering to terminal).
 # - Provide brief comments explaining key choices (state design, reward shaping, epsilon decay) aimed at quick learning with few iterations.
 ```
+
+# Improving AI
+
+```
+Generate prompt I can give to Claude to improve performance of the Snake AI, potentially with these improvements: Change head to Dueling DQN, Add Double DQN target selection, Add PER (proportional, α=0.6, β anneal 0.4→1.0), Add 3-step returns, Add distance-delta shaping + starvation cap.
+```
+
+# Generated Prompt
+
+```
+I have a Python project that trains a Snake AI using PyTorch and DQN.  
+Please refactor and improve it with the following upgrades, while keeping the code in one file and runnable via `python snake_dqn.py`:
+
+MODEL / AGENT:
+- Change network head to **Dueling DQN** (separate value and advantage streams).
+- Use **Double DQN** for target action selection.
+- Keep model simple: 2 hidden layers (128, 64), ReLU activations.
+
+EXPERIENCE REPLAY:
+- Implement **Prioritized Experience Replay (PER)** with proportional prioritization:
+  - α = 0.6
+  - β annealing from 0.4 → 1.0 across training
+- Store TD error priorities; update after each batch.
+
+RETURNS:
+- Support **3-step returns** in the replay buffer.
+
+REWARD SHAPING:
+- Rewards:
+  * +1.0 when food eaten
+  * -10.0 when snake dies
+  * -0.01 per time step
+  * +0.01 × (Δdistance_to_food) each step (positive if closer, negative if further)
+- Implement a **starvation cap**: end episode if no food eaten for `100 + 2*snake_length` steps.
+
+TRAINING SETTINGS:
+- Adam optimizer, lr=1e-3 (decay optional).
+- γ=0.97
+- Batch size=128
+- Target network update: hard copy every 1000 steps.
+- Epsilon-greedy exploration, decay from 1.0 → 0.05 over ~5000 steps.
+- Train ~500 episodes with max steps per episode capped.
+- Print per-episode score, moving average of last 50, epsilon, and loss.
+- Save best model as `snake_dqn.pth`.
+
+OTHER REQUIREMENTS:
+- Environment: `SnakeEnv` with reset(), step(action), render().
+- Action space: 3 discrete actions (turn_left, straight, turn_right).
+- State: danger_ahead/left/right flags, one-hot direction, normalized dx/dy to food.
+- Dependencies: torch, numpy, collections, random, time. (no heavy libs like gym).
+- Keep it CPU-only, deterministic (set seeds).
+- Code should be <400 lines, readable, with comments for each improvement.
+
+DELIVERABLE:
+- Provide the complete single-file script with all these improvements.
+- Make sure the training loop runs as-is and demonstrates learning.
+```
