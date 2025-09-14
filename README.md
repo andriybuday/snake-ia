@@ -1,7 +1,7 @@
 # snake-ia
 Just vibe-coding AI that plays snake game. Below are the prompts I used to generate the game at first and then NN to learn how to play the game.
 
-![Snake Game AI Learning and Play](./snakeia.gif)
+![Snake Game AI Learning and Play](https://github.com/andriybuday/snake-ia/blob/main/snakeai.gif)
 
 # Manual prompt to generate prompt for game
 ```
