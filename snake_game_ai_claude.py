@@ -19,12 +19,12 @@ GRID_SIZE = 10
 DIRECTIONS = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # Right, Down, Left, Up
 
 # Training hyperparameters
-EPISODES = 500
-MAX_STEPS = 100
+EPISODES = 1500
+MAX_STEPS = 300
 MEMORY_SIZE = 10000
 BATCH_SIZE = 128
 GAMMA = 0.97
-LR = 1e-3
+LR = 1e-2
 EPS_START = 1.0
 EPS_END = 0.05
 EPS_DECAY = 5000
@@ -59,7 +59,7 @@ class SnakeEnv:
         self.snake.insert(0, new_head)
         
         # Check food
-        reward = -0.01  # Small time penalty
+        reward = -0.008  # Small time penalty
         if new_head == self.food:
             reward = 1.0
             self.food = self._place_food()
